@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Health Booster · Personal health check</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e3a;--teal:#006853;--soft:#506470;--line:#d7e2e2;--mint:#87e6c5;--navy:#103543}
+body{margin:0;background:#f2f6f6;color:var(--ink);font:1rem/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}button{font-weight:650;border:0;background:transparent;padding:0}
+button:hover,a:hover{opacity:.82}a{color:var(--teal);text-underline-offset:3px}
+:focus-visible{outline:3px solid #438ee1;outline-offset:4px}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1136px,92%);margin:auto}
+.row,.brand,.read,.metricHead,.split{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .row{height:72px}.brand{font-weight:750;letter-spacing:-.6px;font-size:1.26rem;gap:10px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.brand svg{width:38px;height:38px;color:white;background:var(--teal);border-radius:12px;padding:5px}
+.guide,.privacy,.link{display:inline-flex;align-items:center;gap:7px;font-size:.93rem;color:var(--teal)}
+.intro{margin:30px 0 23px;align-items:flex-end;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.14;letter-spacing:-1.6px;font-weight:740}
+.intro p{margin-top:7px;color:var(--soft)}
+.privacy{font-size:.9rem;padding-bottom:3px;font-weight:550}
+.privacy svg{width:17px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:22px;align-items:start}
+.card{border-radius:22px;background:white;padding:26px 30px;box-shadow:0 3px 15px #14354206;border:1px solid #dce6e6}
+h2{font-size:1.4rem;letter-spacing:-.6px;line-height:1.25}
+h3{font-size:1rem;font-weight:650}
+.reset{color:var(--soft);font-size:.9rem;white-space:nowrap}.reset svg{width:17px;margin-right:4px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:14px}
+label,.label{font-size:.925rem;font-weight:620;display:block}
+.box,select{display:flex;align-items:center;margin-top:5px;background:#fbfcfc;border:1px solid #bccdce;border-radius:10px;height:46px;width:100%;color:var(--ink);font-size:1rem;font-weight:500}
+.box span{color:var(--soft);padding:0 13px 0 5px;font-size:.9rem;white-space:nowrap}
+.box:focus-within,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #d3eee7;outline:none}
+input{appearance:textfield;min-width:0;width:100%;border:0;outline:none!important;padding:10px 0 10px 13px;background:none;font-weight:600;font-size:1.08rem}
+input::placeholder{color:#75868c;font-weight:400}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+select{appearance:none;padding:0 30px 0 12px}
+.sel{position:relative;display:block}.sel:after{content:"";position:absolute;width:7px;height:7px;border:solid #335761;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);right:15px;top:16px;pointer-events:none}
+.group{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.group .fields{margin-top:9px}
+.plain{font-size:.88rem;font-weight:450;color:var(--soft)}
+.group .link{font-size:.88rem}
+.small{font-size:.875rem;color:var(--soft);margin-top:7px}
+.flex{display:flex;gap:8px;align-items:center}
+.actions{margin-top:20px;display:flex;gap:12px;align-items:center}
+.primary{background:#006b56;color:white;padding:13px 18px;min-height:48px;flex:1;border-radius:11px}
+.secondary{color:var(--teal);border:1px solid #bbd2cc;padding:12px 16px;border-radius:11px;font-size:.94rem}
+.result{color:white;background:var(--navy);border-color:var(--navy);scroll-margin-top:12px;min-height:100%;display:flex;flex-direction:column}
+.result:focus{outline:none}
+.result .top{padding-bottom:18px}
+.result .top span{color:#bdd2db;font-size:.88rem}
+.metric{border-top:1px solid #ffffff2b;padding:17px 0;display:flex;flex-direction:column;justify-content:center;flex:1}
+.metric:last-child{padding-bottom:0}
+.metricHead{justify-content:flex-start;gap:8px;color:#effafb;font-size:1.02rem;font-weight:600}
+.metricHead svg{color:var(--mint)}
+.read{flex-wrap:wrap;gap:6px;align-items:baseline;margin:6px 0 12px}
+.value{font-size:1.95rem;line-height:1.13;letter-spacing:-1px;font-weight:620;font-variant-numeric:tabular-nums}
+.unit{font-size:.85rem;color:#c2d8df;margin-left:8px}
+.verdict{font-size:.95rem;font-weight:650;text-align:right}
+.note{color:#c6d9de;font-size:.91rem;line-height:1.4;margin-top:7px}
+.scale{height:9px;border-radius:6px;display:flex;position:relative;margin-top:3px;gap:0}
+.band{height:100%;border-right:2px solid var(--navy)}
+.band:first-child{border-radius:6px 0 0 6px}
+.band.end{border-radius:0 6px 6px 0;border-right:0}
+.mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#0c2634;border:3px solid white;box-shadow:0 0 0 1px #0c263460}
+.labels{position:relative;height:21px;color:#d6e7eb;font-size:.8rem;font-variant-numeric:tabular-nums;margin-top:5px}
+.labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.labels .left{transform:none}.labels .right{transform:translateX(-100%)}
+.warn,.error{font-size:.94rem;background:#fff1ea;border-left:4px solid #bb3f20;border-radius:7px;padding:12px 14px;margin-top:14px;color:#80210c}
+.warn strong{display:block;margin-bottom:5px}.warn a{color:inherit}
+.box:has([aria-invalid=true]){border-color:#b0271c}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:640;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--ink);min-height:24px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.35rem;color:var(--teal);line-height:1}details[open] summary:after{content:"−"}
+details p,li{margin-top:9px;color:#36525d}
+.info{margin:11px auto 0}.info p{max-width:94ch}
+table{border-collapse:collapse;width:100%;text-align:left;margin:12px 0;font-size:.95rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{padding:18px 0 28px;color:var(--soft);font-size:.9rem}
+dialog{color:var(--ink);border:none;border-radius:20px;padding:26px;width:min(550px,94%);max-height:88vh}
+dialog::backdrop{background:#06263290}
+dialog p{margin-top:12px}dialog .primary{width:100%;margin-top:20px}
+#close{font-size:1.6rem;line-height:1;padding:6px 8px}
+@media(max-width:970px){.grid{gap:14px}.card{padding:21px 19px}.fields{gap:13px 10px}.wrap{width:94%}.primary,.secondary{padding-inline:12px}.split{gap:6px}.group .link{font-size:.82rem}}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.wrap{width:min(93%,590px)}header .row{height:62px}.intro{margin:22px 0 16px;gap:9px}.card{border-radius:18px}.privacy{padding:0}.metric{padding:19px 0}.result{min-height:0}.intro p{font-size:.96rem}.brand{font-size:1.1rem}.brand svg{width:33px;height:33px}.guide{font-size:.875rem}.guide svg{display:none}.box span{padding-right:9px}.result .top{padding-bottom:15px}.read{margin-bottom:14px}.group .split{flex-wrap:wrap}}
+@media(max-width:420px){.card{padding:19px 15px}h2{font-size:1.22rem}.plain,.small,label{font-size:.86rem}.value{font-size:1.65rem}.fields{column-gap:10px}.unit{margin-left:4px}.secondary{font-size:.86rem}.result .top span{font-size:.8rem}.box span{font-size:.83rem}.brand{gap:6px}.actions{gap:8px}.read .verdict{font-size:.86rem}.labels{font-size:.76rem}select{padding-left:8px}}
+@media(max-width:355px){.brand svg{display:none}.card{padding:16px 11px}.actions{flex-wrap:wrap}.actions button{width:100%;flex:auto}.top{flex-wrap:wrap}.fields{grid-template-columns:1fr}.guide{font-size:.8rem}}
+
+#bp .labels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;line-height:1.18;height:auto;min-height:20px}
+#bp .labels span{position:static;transform:none;white-space:normal}
+#backToForm{display:none}
+@media(max-width:790px){#backToForm{display:block;border-top:1px solid #ffffff35;padding-top:17px;color:var(--mint);margin-top:17px}}
+@media(max-width:405px),(min-width:791px) and (max-width:865px){#bp .labels{font-size:.75rem;grid-template-columns:.75fr 1.05fr 1.2fr 1fr 1fr 1fr}#bp .labels span:nth-child(n+4){max-width:37px;justify-self:center}}
+@media(max-width:354px){#bp .labels span:nth-child(3){font-size:0}#bp .labels span:nth-child(3):after{content:"Elev.";font-size:.75rem}}
+
+.jump{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 18px;font-size:.97rem;font-weight:650}
+.jump a{text-decoration-thickness:1px;text-underline-offset:5px}
+#fitness,#form{scroll-margin-top:14px}
+#fitness{margin-top:22px}
+#fitness .row{flex-wrap:wrap}
+#fitCount{font-size:.91rem;color:var(--teal)}
+#fitness .lead{margin:9px 0 19px;max-width:87ch}
+#fitness p{color:var(--soft)}
+.test,.fitSetup{display:grid;grid-template-columns:1fr 1.06fr 1fr;align-items:center;gap:clamp(16px,2.2vw,32px);padding:22px 0;border-top:1px solid var(--line)}
+#fitness .fields{margin:0;gap:12px;align-items:end}
+#fitness label{min-width:0}
+#fitness .box span{padding-right:8px}
+#fitness input{padding-left:9px}
+.fitSetup{border:0;border-radius:14px;background:#eef6f4;padding:18px}
+.fitControls{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.fitControls .secondary{background:white}
+#fitness h3{font-size:1.1rem}
+.test p,.fitSetup p{margin-top:5px;font-size:.94rem}
+#fitness .safety{margin:16px 0;font-size:.94rem}
+.interpret{border-left:3px solid #dce8e8;padding:6px 0 6px 16px;overflow-wrap:anywhere}
+.interpret strong:empty{display:none}
+.interpret p{margin:0}
+.interpret.ready{border-color:var(--teal)}
+.interpret.ready strong{color:var(--teal);display:block;font-size:1.13rem;margin-bottom:4px}
+#fitness .interpret.bad{border-color:#b0271c}
+#fitness .bad p{color:#922c18}
+.protocol{grid-column:1/-1}.protocol select{font-size:.93rem}
+.fitEnd{border-top:1px solid var(--line);padding:16px 0 0;font-size:.94rem}
+#fitness details{border-bottom:0;padding-bottom:0}
+@media(max-width:1000px){.test,.fitSetup{grid-template-columns:1fr 1fr}.interpret,.fitControls{grid-column:1/-1}.fitControls{justify-content:flex-start}.test{gap:14px 22px}}
+@media(max-width:790px){.test,.fitSetup{grid-template-columns:1fr}.fitSetup{padding:15px}.jump{font-size:.9rem;gap:15px}.test{padding:20px 0}.fitControls{gap:18px}#fitness .fields{gap:10px}}
+@media(max-width:360px){#fitness .fields{grid-template-columns:1fr}.jump{gap:8px 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14h6l4-10 5 20 3-10h6"/></svg>Health Booster</div>
+<button id="guide" class="guide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3h.01"/></svg>How to measure</button></div></header>
+<main class="wrap">
+<div class="row intro"><div><h1>Personal health check</h1><p>For adults aged 18 and over. These ranges do not apply during pregnancy.</p></div>
+<div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 4v3"/></svg>Entries stay on this device</div></div>
+<nav class="jump" aria-label="Sections"><a href="#form">BMI, blood pressure and waist</a><a href="#fitness">Fitness tests</a></nav><div class="grid">
+<form class="card" id="form" autocomplete="off" novalidate>
+<div class="row"><h2>Your measurements</h2><button class="reset" type="button" id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Clear all</button></div>
+<div class="fields">
+<label>Age<span class="box"><input id="age" type="number" min="18" max="120" required inputmode="numeric" placeholder="" aria-label="Age in years"><span>yrs</span></span></label>
+<label>BMI reference<span class="sel"><select id="ref"><option value="asian">South Asian</option><option value="general">General</option></select></span></label>
+<label>Weight<span class="box"><input id="weight" type="number" min="15" max="650" step="any" inputmode="decimal" aria-label="Weight in kilograms"><span>kg</span></span></label>
+<label>Height<span class="box"><input id="height" type="number" min="65" max="280" step="any" inputmode="decimal" aria-label="Height in centimetres"><span>cm</span></span></label>
+</div>
+<label style="margin-top:13px">Body build <span class="plain">(optional)</span><span class="sel"><select id="build" aria-describedby="buildHint"><option value="unknown">No preference / unsure</option><option value="strong">High muscle mass</option><option value="less">Low or declining muscle mass</option><option value="frame">Small or large skeletal frame</option></select></span></label>
+<p class="small" id="buildHint">Your choice guides the BMI explanation. Add your waist below for a second measure.</p>
+<div class="group">
+<div class="split"><h3>Blood pressure</h3><button class="link" type="button" id="repeat" aria-expanded="false" aria-controls="second">+ Add second reading</button></div>
+<div class="fields">
+<label>Systolic <span class="plain">(top)</span><span class="box"><input id="sys" type="number" min="30" max="350" inputmode="numeric" aria-label="Systolic blood pressure in mmHg"><span>mmHg</span></span></label>
+<label>Diastolic <span class="plain">(bottom)</span><span class="box"><input id="dia" type="number" min="10" max="250" inputmode="numeric" aria-label="Diastolic blood pressure in mmHg"><span>mmHg</span></span></label>
+</div>
+<div id="second" hidden><p class="small">Wait at least one minute before the second reading.</p><div class="fields">
+<label>Systolic 2<span class="box"><input id="sys2" type="number" min="30" max="350" inputmode="numeric" aria-label="Second systolic reading in mmHg"><span>mmHg</span></span></label>
+<label>Diastolic 2<span class="box"><input id="dia2" type="number" min="10" max="250" inputmode="numeric" aria-label="Second diastolic reading in mmHg"><span>mmHg</span></span></label>
+</div></div>
+<div class="warn" role="alert" id="danger" hidden><strong>Very high blood pressure reading</strong>With chest pain, trouble breathing, severe back pain, new weakness, numbness, vision changes or difficulty speaking, call <a href="tel:112">112 in India</a> now. Do not wait to recheck. Without symptoms, rest and repeat after at least one minute. If it stays this high, contact a clinician immediately. Even if it falls, arrange a prompt review.</div>
+</div>
+<div class="group"><div class="split"><h3>Waist and hips</h3><span class="plain">Optional</span></div>
+<div class="fields">
+<label>Waist<span class="box"><input id="waist" type="number" min="25" max="350" step="any" inputmode="decimal" aria-label="Waist circumference in centimetres"><span>cm</span></span></label>
+<label>Hips<span class="box"><input id="hip" type="number" min="30" max="350" step="any" inputmode="decimal" aria-label="Hip circumference in centimetres"><span>cm</span></span></label>
+</div>
+<label style="margin-top:13px">Waist-to-hip reference<span class="sel"><select id="sex"><option value="">Show both thresholds</option><option value="f">Women</option><option value="m">Men</option></select></span></label>
+</div>
+<div role="alert" id="error" class="error" hidden></div>
+<div class="actions"><button class="primary" type="submit">See my results</button><button class="secondary" type="button" id="demo">Try example</button></div>
+<p class="small">Enter your age and any complete set of measurements. Clear all before handing over a shared device.</p>
+</form>
+<section class="card result" id="results" tabindex="-1" aria-labelledby="resultsTitle">
+<div class="row top"><h2 id="resultsTitle">Your results</h2><span id="summary">Waiting for entries</span></div>
+<div class="metric" id="bp">
+<div class="metricHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.5L12 21 3.5 12.5a5.6 5.6 0 018.5-7.3 5.6 5.6 0 018.5 7.3Z"/><path d="M3 12h5l2-3 3.2 6 2-3H21"/></svg>Blood pressure</div>
+<div class="read"><div><span class="value">— / —</span><span class="unit">mmHg</span></div><span class="verdict"></span></div><div class="gauge"></div><p class="note"></p>
+</div>
+<div class="metric" id="bmi">
+<div class="metricHead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9q5-5 10 0l-2 3H9zm5 2 2-3"/></svg>Body mass index (BMI)</div>
+<div class="read"><div><span class="value">—</span><span class="unit">kg/m²</span></div><span class="verdict"></span></div><div class="gauge"></div><p class="note"></p>
+</div>
+<div class="metric" id="whr">
+<div class="metricHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3q4 7-1 12l-1 6M18 3q-4 7 1 12l1 6M4 10h16M3 16h18"/></svg>Waist-to-hip ratio</div>
+<div class="read"><div><span class="value">—</span></div><span class="verdict"></span></div><div class="gauge"></div><p class="note"></p>
+</div>
+<div class="metric" id="whtr">
+<div class="metricHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 12-12 6 6L9 21zm3-3 3 3m0-6 2 2m1-5 3 3"/></svg>Waist-to-height ratio</div>
+<div class="read"><div><span class="value">—</span></div><span class="verdict"></span></div><div class="gauge"></div><p class="note"></p>
+</div>
+<button type="button" id="backToForm">Back to measurements</button></section>
+</div>
+<section class="card" id="fitness" aria-labelledby="fitTitle">
+<div class="row"><h2 id="fitTitle">Fitness tests</h2><b id="fitCount">0 of 7 recorded</b></div>
+<p class="lead">Try any of Bryan Johnson’s seven checks. Each result describes one skill or measurement. These tests cannot tell you your biological age.</p>
+<div class="fitSetup"><div><b>Shared measurements</b><p>Age, waist and height also update the health check above. Grip reference is optional.</p></div>
+<div class="fields"><label>Age<span class="box"><input autocomplete="off" id="fitAge" type="number" min="18" max="120" step="1" inputmode="numeric" aria-label="Age (years)"><span>years</span></span></label><label>Grip reference<span class="sel"><select autocomplete="off" id="gripSex"><option value="">None</option><option value="f">Women</option><option value="m">Men</option></select></span></label></div><div class="fitControls"><button type="button" class="secondary" id="fitDemo">Try example</button><button type="button" class="reset" id="fitReset">Clear all</button></div></div>
+<p class="safety" id="fitSafety">Skip movements that feel unsafe. Use support whenever needed. Stop for pain, dizziness or unusual breathlessness.</p>
+<div id="fitWarn" class="warn" hidden role="alert"></div><div id="fitRows"><article class="test"><div><h3>Push-ups</h3><p>Count full floor repetitions in a straight line from head to heels. Stop when your form slips.</p></div><div class="fields"><label>Push-ups<span class="box"><input autocomplete="off" id="push" type="number" min="0" max="10000" step="1" inputmode="numeric" aria-label="Push-ups (reps)"><span>reps</span></span></label><label>Previous (optional)<span class="box"><input autocomplete="off" id="pushPast" type="number" min="0" max="10000" step="1" inputmode="numeric" aria-label="Previous (optional) (reps)"><span>reps</span></span></label></div><div class="interpret" id="pushOut" aria-live="polite" aria-atomic="true"><strong></strong><p>More controlled repetitions indicate greater upper-body endurance. Compare the same technique.</p></div></article><article class="test"><div><h3>Floor sit and rise</h3><p>Start each phase at 5. Subtract 1 per support and ½ for unsteadiness in that phase. Use a spotter or skip if you could fall.</p></div><div class="fields"><label>Sitting down<span class="box"><input autocomplete="off" id="down" type="number" min="0" max="5" step="0.5" inputmode="decimal" aria-label="Sitting down (/ 5)"><span>/ 5</span></span></label><label>Rising<span class="box"><input autocomplete="off" id="up" type="number" min="0" max="5" step="0.5" inputmode="decimal" aria-label="Rising (/ 5)"><span>/ 5</span></span></label></div><div class="interpret" id="riseOut" aria-live="polite" aria-atomic="true"><strong></strong><p>Enter both scores in half-point steps. A higher total means less reliance on support or better steadiness.</p></div></article><article class="test"><div><h3>Sit and reach</h3><p>Sit with legs straight. Put zero at your toes. Enter the better of two gentle reaches. Use a negative number for short of your toes and a positive number for beyond.</p></div><div class="fields"><label>Reach from toes<span class="box"><input autocomplete="off" id="reach" type="number" min="-150" max="150" step="any" inputmode="text" aria-label="Reach from toes (cm)"><span>cm</span></span></label><label>Previous (optional)<span class="box"><input autocomplete="off" id="reachPast" type="number" min="-150" max="150" step="any" inputmode="text" aria-label="Previous (optional) (cm)"><span>cm</span></span></label></div><div class="interpret" id="reachOut" aria-live="polite" aria-atomic="true"><strong></strong><p>For the slide’s 15-inch tape method, subtract 15 from the inch reading and multiply by 2.54 to get cm from your toes.</p></div></article><article class="test"><div><h3>Single-leg balance</h3><p>Keep eyes open and a spotter and sturdy support close. Stop at the first wobble, touch or 10 seconds. Enter each side you tried.</p></div><div class="fields"><label>Left foot<span class="box"><input autocomplete="off" id="balanceL" type="number" min="0" max="10" step="any" inputmode="decimal" aria-label="Left foot (sec)"><span>sec</span></span></label><label>Right foot<span class="box"><input autocomplete="off" id="balanceR" type="number" min="0" max="10" step="any" inputmode="decimal" aria-label="Right foot (sec)"><span>sec</span></span></label></div><div class="interpret" id="balanceOut" aria-live="polite" aria-atomic="true"><strong></strong><p>Longer steady holds suggest better balance on this version. The office check stops at 10 seconds.</p></div></article><article class="test"><div><h3>Reaction time</h3><p>Use a lights-out reaction test on the same phone each time. Enter your quickest valid response from five attempts.</p></div><div class="fields"><label>Fastest of five<span class="box"><input autocomplete="off" id="reaction" type="number" min="1" max="60000" step="1" inputmode="numeric" aria-label="Fastest of five (ms)"><span>ms</span></span></label><label>Previous (optional)<span class="box"><input autocomplete="off" id="reactionPast" type="number" min="1" max="60000" step="1" inputmode="numeric" aria-label="Previous (optional) (ms)"><span>ms</span></span></label></div><div class="interpret" id="reactionOut" aria-live="polite" aria-atomic="true"><strong></strong><p>A shorter time means a quicker response. Device lag and practice can affect your score.</p></div></article><article class="test"><div><h3>Waist-to-height ratio</h3><p>Measure midway between your lowest rib and hip bone after a normal breath out. Add weight in the health check for BMI-based guidance.</p></div><div class="fields"><label>Waist<span class="box"><input autocomplete="off" id="fitWaist" type="number" min="25" max="350" step="any" inputmode="decimal" aria-label="Waist (cm)"><span>cm</span></span></label><label>Height<span class="box"><input autocomplete="off" id="fitHeight" type="number" min="65" max="280" step="any" inputmode="decimal" aria-label="Height (cm)"><span>cm</span></span></label></div><div class="interpret" id="tapeOut" aria-live="polite" aria-atomic="true"><strong></strong><p>Waist divided by height gives a measure of central fat distribution.</p></div></article><article class="test"><div><h3>Grip strength</h3><p>Use a dynamometer. Sit with elbow at 90° and wrist neutral. Adjust the handle, alternate hands and rest between tries. Skip painful hands.</p></div><div class="fields"><label>Left best<span class="box"><input autocomplete="off" id="gripL" type="number" min="0" max="250" step="any" inputmode="decimal" aria-label="Left best (kg)"><span>kg</span></span></label><label>Right best<span class="box"><input autocomplete="off" id="gripR" type="number" min="0" max="250" step="any" inputmode="decimal" aria-label="Right best (kg)"><span>kg</span></span></label><div class="protocol"><label>Measurement method<span class="sel"><select autocomplete="off" id="protocol"><option value="">Personal result only</option><option value="match">Seated hydraulic, 3 per hand</option></select></span></label></div></div><div class="interpret" id="gripOut" aria-live="polite" aria-atomic="true"><strong></strong><p>Record the best on each side. For a peer comparison, choose a grip reference above and confirm the study method.</p></div></article></div><div class="row fitEnd"><p>Repeat under the same conditions. Talk to a clinician about new weakness, repeated falls or persistent decline.</p><a class="link" href="#form">Back to measurements</a></div>
+<details><summary>How to interpret the fitness checks</summary><p>Previous scores are optional. Compare the same movement, device and units. Differences describe these attempts only. A floor score of 8/10 could mean using one hand on the way down and again on the way up. A change in technique can also change a result.</p>
+<p>Balance uses the eyes-open, 10-second office version. Do not compare it to eyes-closed timings. For the reach test, a tape reading of 14 inches with heels at 15 inches means −2.54 cm from your toes.</p>
+<p>Grip comparisons use the maximum from three attempts per hand on an adjusted hydraulic dynamometer while seated. The international reference covers ages 20–99 in five-year groups. The median splits the group in half. Roughly 80% of results lie between the 10th and 90th percentiles. These are international comparisons, not Indian clinical thresholds. A different device, position or hand injury can affect a reading.</p>
+<p>Sources include <a href="https://blueprint.bryanjohnson.com/blogs/news/test-your-biological-age-for-0" target="_blank" rel="noopener noreferrer">Bryan Johnson’s test instructions</a>, the <a href="https://www.youtube.com/watch?v=veJzV8iA6gg" target="_blank" rel="noopener noreferrer">video</a>, <a href="https://findresearcher.sdu.dk/ws/portalfiles/portal/284130419/1-s2.0-S2095254624001741-main.pdf#page=8" target="_blank" rel="noopener noreferrer">Tomkinson et al., international grip norms, table 2</a> and the <a href="https://www.cdc.gov/steadi/media/pdfs/steadi-assessment-4stage-508.pdf" target="_blank" rel="noopener noreferrer">CDC balance guide</a>. The waist reference is explained below.</p></details></section><div class="info">
+<details><summary>How to read the blood pressure scale</summary>
+<p>The higher category of the two numbers determines the reading’s range. The scale uses American Heart Association categories with separate low and very high alerts. Two complete readings give an arithmetic mean. An individual very high reading always triggers a warning.</p>
+<table><thead><tr><th>Range</th><th>Top (mmHg)</th><th>Bottom (mmHg)</th></tr></thead><tbody>
+<tr><td>Low flag</td><td>Below 90</td><td>or below 60</td></tr>
+<tr><td>Normal</td><td>90–119</td><td>and 60–79</td></tr>
+<tr><td>Elevated</td><td>120–129</td><td>and below 80</td></tr>
+<tr><td>Stage 1 range</td><td>130–139</td><td>or 80–89</td></tr>
+<tr><td>Stage 2 range</td><td>140 or more</td><td>or 90 or more</td></tr>
+<tr><td>Very high alert</td><td>180 or more</td><td>or 120 or more</td></tr>
+</tbody></table>
+<p>A low bottom number can occur alongside a high top number. Review both with a clinician. This tool flags very high readings at the inclusive NICE safety threshold. For averages between whole numbers, each range extends up to the start of the next range.</p>
+<p>India’s hypertension control programme generally uses clinic readings of at least 140 systolic or 90 diastolic on two different days for diagnosis. A single office check cannot diagnose hypertension. Do not change medication based on this page.</p>
+</details>
+<details><summary>How does body build affect BMI?</summary>
+<p>BMI uses height and weight. It cannot tell how much of your weight is muscle, bone or fat. If you have a lot of muscle, a higher BMI may overstate body fat. With low muscle mass, a BMI in the usual range can miss excess fat. This optional selection provides context only. It cannot measure muscle or diagnose muscle loss.</p>
+<p><b>What about bone structure?</b> In a study of 2,512 middle-aged men, adjusting BMI for frame size did little to improve prediction of body fatness. The calculator does not add or subtract points for a small or large frame.</p>
+<p><b>Same BMI, different waist measurements.</b> Two adults who each weigh 80 kg at 175 cm have a BMI of 26.1. A waist of 80 cm gives a waist-to-height ratio of 0.46, within the reference band. A waist of 98 cm gives 0.56, which suggests increased risk from abdominal fat. Neither measurement determines muscle mass.</p>
+<p>NICE recommends using waist-to-height ratio alongside BMI below 35, including for people with high muscle mass. If the measures disagree or you are concerned about muscle loss, ask a clinician to assess strength, body composition and other risk factors.</p>
+<p><a href="https://www.cdc.gov/bmi/faq/" target="_blank" rel="noopener noreferrer">CDC on muscle and BMI</a> · <a href="https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity" target="_blank" rel="noopener noreferrer">NICE recommendations</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/2132410/" target="_blank" rel="noopener noreferrer">Caerphilly frame-size study</a> · <a href="https://icpobesity.org/wp-content/uploads/2025/01/Lancet-Clinical-Obesity-2025-Diabetes-and-Endocrinology-Commission.pdf#page=13" target="_blank" rel="noopener noreferrer">Lancet Commission, 2025</a></p>
+</details>
+<details><summary>How BMI and the waist ratios work</summary>
+<p><b>BMI</b> divides weight in kilograms by height in metres squared. Below 18.5 is the underweight range. For South Asian adults, NICE uses 23 for overweight and 27.5 for obesity because metabolic risk can rise at lower BMI. The general thresholds are 25 and 30. BMI cannot distinguish muscle from fat. Interpret it cautiously at age 65 or older or with high muscle mass.</p>
+<p><b>Waist-to-hip ratio</b> divides waist by hip circumference. WHO reference cutoffs for increased metabolic risk are 0.85 or above for women and 0.90 or above for men. Select a reference to see one cutoff, or compare both. These are broad screening values and may vary by population.</p>
+<p><b>Waist-to-height ratio</b> divides waist by height. NICE uses this alongside BMI below 35. A ratio from 0.40 to below 0.50 is the reference band, 0.50 to below 0.60 indicates increased risk and 0.60 or more indicates higher risk. If BMI is unknown or at least 35, only the ratio is shown.</p>
+<p>Age checks whether the adult ranges apply. It does not change the formulas or produce a biological age. The scales use unrounded results. Markers stop at the end of the displayed scale for values beyond it.</p>
+</details>
+<details><summary>Privacy, safety and sources</summary>
+<p>This calculator works in your browser. It does not save or send the measurements. Clear your entries when you finish. Use a private screen. The example uses fictional values.</p>
+<p>This is a screening aid for general education. Ask a healthcare professional about repeated unusual readings. If you have chest pain, sudden weakness, trouble speaking or severe breathing difficulty, get emergency help immediately regardless of the readings. In India, call <a href="tel:112">112</a>.</p>
+<p><b>References</b></p><ul><li><a target="_blank" rel="noopener noreferrer" href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/">AHA blood pressure ranges</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home/-/media/Files/Health-Topics/High-Blood-Pressure/How_to_Measure_Your_Blood_Pressure_Letter_Size.pdf#page=1">AHA measurement technique</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.heart.org/en/Health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low">AHA low pressure</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure">AHA urgent symptoms</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.nice.org.uk/guidance/ng136/resources/hypertension-in-adults-diagnosis-and-management-pdf-66141722710213#page=24">NICE severe BP</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://cdn.who.int/media/docs/default-source/india-news/india-hypertension-control-initiative/medical-officer-training-manual-using-simple-app.pdf#page=18">India Hypertension Control Initiative</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity">NICE BMI and waist guidance</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults">NHS adult BMI</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.mha.gov.in/index.php/nirbhayaerss-section">India emergency number</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.who.int/publications-detail-redirect/9789241501491">WHO waist and hip guidance</a></li></ul></details>
+</div>
+<footer>For education only. One reading cannot diagnose a condition. For a medical emergency in India, call <a href="tel:112">112</a>.</footer></main>
+<dialog id="help" aria-labelledby="helpTitle"><div class="row"><h2 id="helpTitle">How to measure</h2><button type="button" id="close" aria-label="Close instructions">×</button></div>
+<p><b>Blood pressure.</b> Avoid caffeine, tobacco and exercise for 30 minutes. Empty your bladder and sit quietly for five minutes. Support your back and rest both feet flat, legs uncrossed. Use a correctly sized cuff on a bare upper arm supported at heart level. Stay still and silent. Take two readings at least a minute apart.</p>
+<p><b>Weight and height.</b> Use a scale on a firm, flat floor. Remove shoes and heavy outerwear. Stand tall against a wall for height. Use kilograms and centimetres.</p>
+<p><b>Waist.</b> Stand relaxed. Wrap a tape halfway between the lowest rib and the top of the hip bone. Read after breathing out normally.</p>
+<p><b>Hips.</b> Measure around the widest part of your buttocks. Keep the tape level and snug without pressing into the skin for both measurements.</p>
+<button class="primary" type="button" id="done">Got it</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=[...document.querySelectorAll('#form input')];
+const blue='#91c8ff',green='#65d6b0',gold='#f4d477',amber='#ffab76',red='#ff8984',light='#c6d9de';
+let demo=false, submitted=false;
+function gauge(id,parts,labels,position){
+ const node=$(id).querySelector('.gauge');
+ node.replaceChildren();
+ const line=document.createElement('div'), legend=document.createElement('div');
+ line.className='scale';legend.className='labels';
+ let prev=0;
+ for (const [end,color] of parts){
+  const band=document.createElement('div');band.className='band'+(end===100?' end':'');
+  band.style.width=(end-prev)+'%';band.style.backgroundColor=color;line.append(band);prev=end;
+ }
+ for(const [x,text] of labels){
+  const t=document.createElement('span');t.textContent=text;t.style.left=x+'%';
+  t.className=x===0?'left':x===100?'right':'';legend.append(t);
+ }
+ if(Number.isFinite(position)){
+  const dot=document.createElement('div');dot.className='mark';dot.style.left=Math.min(100,Math.max(0,position))+'%';line.append(dot);
+ }
+ node.append(line,legend);
+}
+function metric(id,value,label,col,note){
+ const n=$(id);n.querySelector('.value').textContent=value;
+ const badge=n.querySelector('.verdict');badge.textContent=label;badge.style.color=col;
+ n.querySelector('.note').textContent=note;
+}
+function pressure(s,d){
+ if(s>=180||d>=120)return 5;
+ if(s>=140||d>=90)return 4;
+ if(s>=130||d>=80)return 3;
+ if(s>=120)return 2;
+ if(s<90||d<60)return 0;
+ return 1;
+}
+function bpView(v,urgent){
+ let filled=v.sys&&v.dia, twice=filled&&v.sys2&&v.dia2;
+ let s=twice?(v.sys+v.sys2)/2:v.sys,d=twice?(v.dia+v.dia2)/2:v.dia;
+ const names=['Low reading','Normal range','Elevated','Stage 1 range','Stage 2 range','Very high'];
+ const colors=[blue,green,gold,amber,red,'#ff6273'];
+ let cat=filled?pressure(s,d):null;
+ const notes=['Recheck after resting. Contact a clinician if dizzy, weak or faint.','Keep checking periodically. One reading cannot rule out high blood pressure.','Repeat on another day and discuss persistent elevations with a clinician.','Check again on separate days. Discuss persistent readings in this range with a clinician.','Repeat after resting. Arrange a prompt medical review if readings stay high.','See the urgent guidance by your blood pressure entries.'];
+ let note=filled?notes[cat]:'Enter the top and bottom readings from your cuff.';
+ if(filled&&cat>=2&&d<60)note='The bottom number is also low. Review both numbers promptly with a clinician.';
+ if(twice&&!urgent&&cat<2&&([v.sys,v.sys2].some(x=>x<90)||[v.dia,v.dia2].some(x=>x<60)))note='One reading included a low number. Recheck and discuss symptoms with a clinician.';
+ if(twice&&!urgent&&cat>=2&&d>=60&&[v.dia,v.dia2].some(x=>x<60))note+=' One bottom reading was also low.';
+ if(urgent)note='At least one number was very high. With chest pain, breathlessness or stroke symptoms, call 112 in India now. Otherwise recheck after a minute and seek immediate clinical advice if still very high.';
+ const verdict=filled?(twice?'Mean · ':'')+names[cat]:'';
+ metric('bp',filled?s+' / '+d:'— / —',verdict,urgent?red:colors[cat]||light,note);
+ gauge('bp',colors.map((c,i)=>[(i+1)*100/6,c]),['Low','Normal','Elevated','Stage 1','Stage 2','Very high'].map((n,i)=>[i===0?0:i===5?100:(i+.5)*100/6,n]),filled?(cat+.5)*100/6:null);
+}
+function display(n,k,limits){
+ let rounded=n.toFixed(k);
+ if(limits.some(t=>n<t&&Number(rounded)>=t))return '<'+rounded;
+ return rounded;
+}
+function bmiView(v){
+ const asia=$('ref').value==='asian',mid=asia?23:25,high=asia?27.5:30;
+ const bmi=v.weight&&v.height?Number((v.weight*10000/(v.height*v.height)).toFixed(10)):null;
+ const colors=[blue,green,gold,amber],names=['Underweight range','Healthy range','Overweight range','Obesity range'];
+ const cut=[18.5,mid,high];const cat=cut.filter(t=>bmi>=t).length;
+ const how=asia?'South Asian':'General';
+ let msg='Enter weight and height to see your BMI.';
+ if(bmi!=null){
+  const choice=$('build').value;
+  const waistRatio=v.waist?Number((v.waist/v.height).toFixed(10)):null;
+  const advice=[];
+  if(choice==='strong')advice.push('High muscle mass can make BMI overestimate body fat.');
+  if(choice==='less')advice.push('With low muscle mass, BMI can miss excess body fat. Ask about a strength assessment if you are losing muscle.');
+  if(choice==='frame')advice.push('Frame size alone cannot reliably correct BMI for body fat.');
+  if(v.age>=65)advice.push('At 65 or older, consider strength and weight changes too.');
+  if(cat===0)advice.push('Discuss low weight or unintended weight loss with a clinician.');
+  if(bmi>=35)advice.push('At this BMI, ask a clinician to assess body composition and metabolic risk.');
+  else if(waistRatio===null)advice.push('Add your waist to check for abdominal fat risk.');
+  else if(waistRatio<.4)advice.push('Recheck your waist and height. The ratio falls below the reference band.');
+  else if(waistRatio<.5)advice.push(cat>=2?'Your waist-to-height ratio is in the reference band despite the higher BMI. Consider both when discussing your health.':'Your waist-to-height ratio is in the reference band.');
+  else advice.push((cat===1?'Even with a BMI in the healthy range, your':'Your')+' waist measurement suggests '+(waistRatio>=.6?'higher':'increased')+' risk from abdominal fat. Discuss this with a clinician.');
+  msg=how+' reference. '+advice.join(' ');
+ }
+ metric('bmi',bmi==null?'—':display(bmi,1,cut),bmi==null?'':names[cat],colors[cat],msg);
+ const at=t=>(t-12)*100/26;
+ gauge('bmi',[...cut.map((n,i)=>[at(n),colors[i]]),[100,colors[3]]],[[0,'12'],...cut.map(n=>[at(n),n]),[100,'38+']],bmi==null?null:at(bmi));
+ return bmi;
+}
+function ratioView(v,bmi){
+ const wh=v.waist&&v.hip?Number((v.waist/v.hip).toFixed(10)):null;
+ const ht=v.waist&&v.height?Number((v.waist/v.height).toFixed(10)):null;
+ const sx=$('sex').value,limit=sx==='m'?.90:.85;
+ const pos=x=>(x-.60)*100/.55;
+ let msg='Enter waist and hip circumference in centimetres.',verdict='',color=light;
+ const cuts=sx?[limit]:[.85,.90];
+ if(wh!=null){
+  if(!sx){
+   verdict=wh>=.90?'Above both cutoffs':wh>=.85?'At women’s cutoff or higher':'Below both cutoffs';
+   if(wh===.9)verdict='At or above both cutoffs';
+   color=wh>=.90?amber:wh>=.85?gold:green;
+   msg='Increased risk starts at 0.85 for women and 0.90 for men. Choose a reference for one comparison.';
+  }else{
+   verdict=wh>=limit?'Increased risk':'Below risk cutoff';color=wh>=limit?amber:green;
+   msg=(sx==='m'?'Men’s':'Women’s')+' reference cutoff is '+limit.toFixed(2)+'. '+(wh>=limit?'Discuss metabolic risk at your next health visit.':'Consider this alongside your other measurements.');
+  }
+ }
+ metric('whr',wh==null?'—':display(wh,2,cuts),verdict,color,msg);
+ gauge('whr',sx?[[pos(limit),green],[100,amber]]:[[pos(.85),green],[pos(.90),gold],[100,amber]],
+ sx?[[0,'0.60'],[pos(limit),limit.toFixed(2)],[100,'1.15+']]:[[0,'0.60'],[pos(.875),'0.85  /  0.90'],[100,'1.15+']],wh==null?null:pos(wh));
+ const range=bmi!=null&&bmi<35,idx=ht==null?0:ht<.4?0:ht<.5?1:ht<.6?2:3;
+ const htNotes=['Recheck the tape position. Below 0.40 is outside the usual reference band.','Your waist is less than half your height.','Discuss this measure with a clinician alongside your blood pressure and glucose.','Arrange a review of your cardiovascular and metabolic risk.'];
+ const info=ht==null?'Enter waist and height to compare the two.':range?htNotes[idx]:bmi==null?'Add your weight to check whether the NICE ranges apply.':'NICE uses this scale with BMI below 35. Ask your clinician about risk assessment.';
+ const cols=[blue,green,gold,amber];
+ metric('whtr',ht==null?'—':display(ht,2,[.4,.5,.6]),ht==null?'':!range?'Ratio only':['Below reference','Reference range','Increased risk','Higher risk'][idx],range?cols[idx]:light,info);
+ gauge('whtr',cols.map((c,i)=>[(i+1)*25,ht!=null&&!range?'#7b9eab':c]),[[0,'0.30'],[25,'0.40'],[50,'0.50'],[75,'0.60'],[100,'0.70+']],ht!=null&&range?(ht-.3)*250:null);
+}
+const gripNorms=[[36.8,48,60.1],[38.5,49.3,60.7],[38.3,49.7,61.5],[37.3,49.5,61.8],[36,48.8,61.5],[34.4,47.6,60.7],[32.8,46.2,59.4],[31,44.4,57.7],[29.1,42.4,55.6],[27.2,40.1,53.2],[25.2,37.7,50.6],[23.1,35.1,47.7],[20.8,32.3,44.7],[18.5,29.4,41.5],[16.1,26.3,38.1],[13.5,23.1,34.6],[21.7,28.6,36.6],[22,29.4,37.4],[21.8,29.7,38],[21.3,29.7,38.4],[20.7,29.4,38.3],[20.1,28.9,37.9],[19.4,28.2,37.1],[18.5,27.3,36.1],[17.6,26.2,34.9],[16.6,25,33.4],[15.5,23.6,31.8],[14.3,22.1,29.9],[12.9,20.4,28],[11.4,18.6,25.9],[9.8,16.7,23.6],[8,14.6,21.2]];
+const shared={fitAge:'age',fitWaist:'waist',fitHeight:'height'};
+const fitInputs=[...$('fitness').querySelectorAll('input,select')];
+const defaults=new Map([...document.querySelectorAll('.interpret')].map(el=>[el.id,el.querySelector('p').textContent]));
+const safety=$('fitSafety').textContent;
+function clearFitness(){for(const f of fitInputs)f.value=''}
+function fillFitness(){
+ for(const [k,v] of Object.entries({push:12,pushPast:9,down:4,up:4,reach:-2,reachPast:-4,balanceL:8,balanceR:10,reaction:281,reactionPast:300,gripL:39,gripR:42,gripSex:'m',protocol:'match'}))$(k).value=v;
+}
+$('fitReset').onclick=()=>{reset();$('fitAge').focus()};
+function editFitness(e){
+ const f=e.target;
+ if(!fitInputs.includes(f))return;
+ if(shared[f.id])$(shared[f.id]).value=f.value;
+ demo=false;submitted=false;render();
+}
+$('fitness').addEventListener('input',editFitness);
+$('fitness').addEventListener('change',editFitness);
+function fitness(urgent){
+ for(const [k,v] of Object.entries(shared))if($(k).value!==$(v).value)$(k).value=$(v).value;
+ const fmt=x=>Number(x.toFixed(2)).toString();
+ const vals={},bad=new Set();
+ for(const el of fitInputs){
+  el.removeAttribute('aria-invalid');
+  if(el.tagName!=='INPUT')continue;
+  if(!el.validity.valid){
+   bad.add(el.id);el.setAttribute('aria-invalid','true');
+  }else if(el.value!=='')vals[el.id]=Number(el.value);
+ }
+ let count=0;
+ function set(k,title='',text='',error=false){
+  const node=$(k+'Out');
+  node.classList.toggle('ready',!!title);node.classList.toggle('bad',error);
+  const body=text||defaults.get(node.id);
+  if(node.firstElementChild.textContent!==title)node.firstElementChild.textContent=title;
+  if(node.lastElementChild.textContent!==body)node.lastElementChild.textContent=body;
+  if(title)count++;
+ }
+ const stop=bad.has('fitAge')||urgent;
+ $('fitWarn').hidden=!stop;
+ $('fitWarn').textContent=urgent?'Do not start exercise tests with a very high blood pressure reading. '+$('danger').textContent.replace('Very high blood pressure reading',' '):stop?'This check is for adults. Enter a whole age from 18 to 120 or leave it blank.':'';
+ $('fitSafety').textContent=(demo?'Example values. Use Clear all before entering your own. ':'')+safety;
+ for(const k of ['push','rise','reach','balance','reaction','tape','grip']){
+  const node=$(k+'Out');
+  if(stop){set(k,'','Check the warning above before continuing.');continue}
+  const invalid=[...node.parentElement.querySelectorAll('input')].find(f=>bad.has(f.id));
+  if(invalid){set(k,'',invalid.closest('label').firstChild.textContent+' must be '+invalid.min+' to '+invalid.max+' '+invalid.nextElementSibling.textContent+(invalid.step==='1'?' in whole numbers.':invalid.step==='0.5'?' in half-point steps.':'.'),true);continue}
+  if(['push','reaction','reach'].includes(k)){
+   const x=vals[k],old=vals[k+'Past'];
+   if(x==null){set(k,'',old==null?'':'Enter today’s result to compare attempts.');continue}
+   const diff=old==null?null:Math.round((x-old)*100)/100;
+   const unit=k==='push'?'reps':k==='reaction'?'ms':'cm';
+   let title=k==='reach'?(x===0?'At your toes':fmt(Math.abs(x))+' cm '+(x>0?'past your toes':'short of your toes')):x+' '+(x===1&&k==='push'?'rep':unit);
+   let desc=k==='push'?(x?'This is your upper-body endurance baseline.':'Try wall presses if comfortable. Record them separately from floor reps.'):k==='reach'?'A longer reach suggests more flexibility in this position.':'A shorter time means a quicker response on this device.';
+   if(diff!=null){
+    const words=k==='reaction'?['faster','slower']:k==='push'?['fewer','more']:['shorter','farther'];
+    desc=diff===0?'Same result as your previous check.':fmt(Math.abs(diff))+' '+(unit==='reps'&&Math.abs(diff)===1?'rep':unit)+' '+words[+(diff>0)]+' than before. Compare the same method each time.';
+   }
+   if(k==='reaction'&&x<100)desc='Check that you entered milliseconds and did not release early. Repeat on the same phone.';
+   set(k,title,desc);
+  }else if(k==='rise'){
+   const {down,up}=vals;
+   if(down==null||up==null){set(k,'',down==null&&up==null?'':'Add the other phase for your total.');continue}
+   const total=down+up;
+   set(k,total+' / 10',total===10?'Both movements were steady and unaided.':(down<up?'Sitting down lost more points. ':up<down?'Getting up lost more points. ':'Both phases scored equally. ')+'Keep using any support you need.');
+  }else if(k==='balance'){
+   const l=vals.balanceL,r=vals.balanceR;
+   if(l==null&&r==null){set(k);continue}
+   const sec=Math.min(l??10,r??10);
+   set(k,sec+' sec'+(l!=null&&r!=null?' minimum':l!=null?' left':' right'),sec===10?'You reached the timed limit on each side entered. Keep the same limit when repeating.':l==null||r==null?'Record the other side if safe. Compare the same side on a later day.':l===r?'Equal times on both sides. Use a spotter if you repeat.':(l<r?'Left':'Right')+' was '+fmt(Math.abs(l-r))+' seconds shorter. Keep support within reach.');
+  }else if(k==='tape'){
+   if(!vals.fitAge&&vals.fitHeight&&vals.fitWaist){set(k,'','Enter your age above to use the adult waist check.');continue}
+   if(!vals.fitAge||!vals.fitHeight||!vals.fitWaist){set(k);continue}
+   set(k,$('whtr').querySelector('.value').textContent+' · '+$('whtr').querySelector('.verdict').textContent,$('whtr').querySelector('.note').textContent);
+  }else{
+   const l=vals.gripL,r=vals.gripR;
+   if(l==null&&r==null){set(k);continue}
+   const max=Math.max(l??0,r??0),age=vals.fitAge,sx=$('gripSex').value;
+   let title=max+' kg best',body='Use the same hand, posture and handle setting to compare later.';
+   if(l==null||r==null)body='Record the other hand if safe to compare both sides.';
+   else if($('protocol').value!=='match')body=(l===r?'Both hands matched. ':(l>r?'Left':'Right')+' was '+fmt(Math.abs(l-r))+' kg stronger. ')+'Confirm the method for a peer comparison.';
+   else if(!age||!sx)body='Add age and a grip reference above to compare with an international age group.';
+   else if(age<20||age>99)body='International reference covers ages 20–99. Compare with your own previous reading.';
+   else{
+    const start=5*Math.floor(age/5),[lo,mid,hi]=gripNorms[(start-20)/5+(sx==='f'?16:0)];
+    const label=max<lo?'Below the 10th percentile':max>hi?'Above the 90th percentile':max===lo?'At the 10th percentile':max===hi?'At the 90th percentile':max===mid?'At the median':max<mid?'Between the 10th percentile and median':'Between the median and 90th percentile';
+    body=label+' for '+(sx==='f'?'women':'men')+' aged '+start+'–'+(start+4)+'. International median '+mid+' kg. The middle 80% span '+lo+'–'+hi+' kg.';
+   }
+   set(k,title,body);
+  }
+ }
+ $('fitCount').textContent=(demo?'Example · ':'')+count+' of 7 recorded';
+}
+
+function render(){
+ const v={},errors=[];
+ const invalid=(id,msg)=>{errors.push([id,msg]);$(id).setAttribute('aria-invalid','true')};
+ for(const f of fields){
+  f.removeAttribute('aria-invalid');
+  const label=f.closest('label').firstChild.textContent.trim();
+  if(f.validity.badInput){invalid(f.id,'Check the number for '+label.toLowerCase()+'.');continue}
+  if(!f.value)continue;
+  if(!f.validity.valid){
+   invalid(f.id,f.id==='age'?'Use an age from 18 to 120 in whole years.':label+' must be '+f.min+'–'+f.max+' '+f.nextElementSibling.textContent+(f.step==='any'?'.':' in whole numbers.'));
+  }else v[f.id]=Number(f.value);
+ }
+ const urgent=['sys','sys2'].some(id=>Number($(id).value)>=180)||['dia','dia2'].some(id=>Number($(id).value)>=120);
+ $('danger').hidden=!urgent;
+ if(!v.age&&!$('age').value&&submitted)invalid('age','Enter your age in years.');
+ for(const suffix of ['','2']){
+  const a='sys'+suffix,b='dia'+suffix;
+  if(v[a]&&v[b]&&v[a]<=v[b]){invalid(a,'The top blood pressure number should be higher than the bottom one. Check both.');delete v[a];delete v[b]}
+  else if(submitted&&(!!v[a]!==!!v[b]))invalid(v[a]?b:a,'Enter both numbers for each blood pressure reading.');
+ }
+ if(submitted){
+  if((v.sys2||v.dia2)&&!v.sys)invalid('sys','Add the first blood pressure reading.');
+  if(v.height&&!v.weight&&!v.waist)invalid('weight','Add weight for BMI or waist circumference for the waist-to-height ratio.');
+  if(v.weight&&!v.height)invalid('height','Add height to calculate BMI.');
+  if(v.hip&&!v.waist)invalid('waist','Add waist circumference to use your hip measurement.');
+  if(v.waist&&!v.height&&!v.hip)invalid('hip','Add either hip circumference or height to calculate a waist ratio.');
+ }
+ const usable=v.age?v:{};
+ const n=[usable.sys&&usable.dia,usable.height&&usable.weight,usable.waist&&usable.hip,usable.waist&&usable.height].filter(Boolean).length;
+ if(submitted&&!n&&!errors.length)invalid('weight','Enter weight and height, a blood pressure reading, or waist with hips or height.');
+ $('summary').textContent=demo?'Example data':n?n+' of 4 calculated':'Waiting for entries';
+ const show=errors.length&&(submitted||$('age').value&&Number($('age').value)<18&&$('age').value.length>=2);
+ $('error').hidden=!show;$('error').textContent=show?errors[0][1]:'';
+ bpView(usable,urgent);ratioView(usable,bmiView(usable));fitness(urgent);
+ return errors;
+}
+function go(){
+ $('results').focus({preventScroll:true});
+ if(matchMedia('(max-width:790px)').matches)$('results').scrollIntoView({block:'start'});
+}
+function second(on){
+ $('second').hidden=!on;$('repeat').setAttribute('aria-expanded',String(on));$('repeat').textContent=on?'Remove second reading':'+ Add second reading';
+ if(!on){$('sys2').value='';$('dia2').value=''}
+}
+function reset(){
+ clearFitness();$('form').reset();second(false);submitted=false;demo=false;render();
+}
+$('form').addEventListener('input',e=>{if(e.target.tagName==='INPUT')demo=false;submitted=false;render()});
+$('form').addEventListener('change',()=>render());
+$('form').onsubmit=event=>{
+ event.preventDefault();submitted=true;
+ const errs=render();
+ if(errs.length){$(errs[0][0]).focus();$('error').scrollIntoView({block:'nearest'});return}
+ if(!$('danger').hidden){$('danger').scrollIntoView({block:'center'});return}
+ go()
+};
+$('repeat').onclick=()=>{second($('second').hidden);submitted=false;render();if(!$('second').hidden)$('sys2').focus()};
+$('clear').onclick=()=>{reset();$('age').focus()};
+$('demo').onclick=(ev)=>{
+ if((fields.some(f=>f.value)||fitInputs.some(f=>f.value))&&!demo&&!confirm('Replace the current measurements with fictional example values?'))return;
+ reset();demo=true;
+ for(const [id,n] of Object.entries({age:39,weight:68,height:170,sys:128,dia:78,waist:84,hip:100,sex:'m'}))$(id).value=n;
+ fillFitness();render();if(ev.currentTarget.id==='demo')go();
+};
+$('backToForm').onclick=()=>{$('age').focus({preventScroll:true});$('form').scrollIntoView({block:'start'})};
+$('guide').onclick=()=>$('help').showModal();
+$('close').onclick=$('done').onclick=()=>$('help').close();
+$('fitDemo').onclick=$('demo').onclick;window.addEventListener('pagehide',reset);window.addEventListener('pageshow',e=>{if(e.persisted)reset()});
+reset();
+</script>
+</body></html>
